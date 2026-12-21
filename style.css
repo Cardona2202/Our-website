@@ -353,6 +353,24 @@ h3 { font-size: clamp(1.5rem, 3vw, 2rem); }
     opacity: 0;
     animation: fadeInUp 1s ease 0.9s forwards;
 }
+.hero-list {
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+    letter-spacing: 0.2em;
+    opacity: 0;
+    animation: fadeInUp 1s ease 0.9s forwards;
+    display: flex;
+  justify-content: center;
+    margin-top: 1rem;
+    padding: .7rem 1px;
+    border: 3px solid var(--sky-400);
+    border-radius: 999px;
+    background: var(--white);
+    color: var(--navy);
+    font-size: .8rem;
+    font-weight: 800;
+    letter-spacing: .16em;
+    box-shadow: 8px 8px 0 var(--sky-200);
+}
 
 .hero-scroll {
     position: absolute;
