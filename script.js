@@ -66,14 +66,24 @@ setInterval(updateTogether, 1000);
 
 // ===== CALENDAR =====
 const today = new Date();
-let currentMonth = ANNIVERSARY.month;       // opens on the anniversary month...
-let currentYear = Math.max(today.getFullYear(), ANNIVERSARY.year); // ...of the current year
 
-const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June',
-    'July', 'August', 'September', 'October', 'November', 'December'];
+let currentMonth = 11; // December
+let currentYear = 2025;
+
+const ANNIVERSARY_DATE = {
+    year: 2025,
+    month: 11, // December (0 = January, 11 = December)
+    day: 22
+};
+
+const MONTH_NAMES = [
+    'January', 'February', 'March', 'April', 'May', 'June',
+    'July', 'August', 'September', 'October', 'November', 'December'
+];
 
 function renderCalendar() {
-    document.getElementById('calendarMonth').textContent = `${MONTH_NAMES[currentMonth]} ${currentYear}`;
+    document.getElementById('calendarMonth').textContent =
+        `${MONTH_NAMES[currentMonth]} ${currentYear}`;
 
     const firstDay = new Date(currentYear, currentMonth, 1).getDay();
     const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
@@ -82,6 +92,7 @@ function renderCalendar() {
     const calendarDays = document.getElementById('calendarDays');
     calendarDays.innerHTML = '';
 
+    // Previous month's remaining days
     for (let i = firstDay - 1; i >= 0; i--) {
         const day = document.createElement('div');
         day.className = 'calendar-day other-month';
@@ -89,25 +100,38 @@ function renderCalendar() {
         calendarDays.appendChild(day);
     }
 
+    // Current month's days
     for (let i = 1; i <= daysInMonth; i++) {
         const day = document.createElement('div');
         day.className = 'calendar-day';
         day.textContent = i;
 
-        const isToday = i === today.getDate() && currentMonth === today.getMonth() && currentYear === today.getFullYear();
-        if (isToday) day.classList.add('today');
+        // Highlight today's date
+        const isToday =
+            i === today.getDate() &&
+            currentMonth === today.getMonth() &&
+            currentYear === today.getFullYear();
 
-        // Our anniversary: highlighted every year from the first one onward
-        if (i === ANNIVERSARY.day && currentMonth === ANNIVERSARY.month && currentYear >= ANNIVERSARY.year) {
+        if (isToday) {
+            day.classList.add('today');
+        }
+
+        // Highlight December 22, 2025 ONLY
+        if (
+            i === ANNIVERSARY_DATE.day &&
+            currentMonth === ANNIVERSARY_DATE.month &&
+            currentYear === ANNIVERSARY_DATE.year
+        ) {
             day.classList.add('anniversary-day');
-            const years = currentYear - ANNIVERSARY.year;
-            day.title = years === 0 ? 'The day we said yes 💙' : `Our anniversary — ${years} year${years > 1 ? 's' : ''} together 💙`;
+            day.title = 'The day we said yes 💙';
         }
 
         calendarDays.appendChild(day);
     }
 
+    // Next month's remaining days
     const totalCells = firstDay + daysInMonth;
+
     for (let i = 1; totalCells + i - 1 < 42; i++) {
         const day = document.createElement('div');
         day.className = 'calendar-day other-month';
@@ -116,12 +140,22 @@ function renderCalendar() {
     }
 }
 
+// Change calendar month
 function changeMonth(delta) {
     currentMonth += delta;
-    if (currentMonth > 11) { currentMonth = 0; currentYear++; }
-    else if (currentMonth < 0) { currentMonth = 11; currentYear--; }
+
+    if (currentMonth > 11) {
+        currentMonth = 0;
+        currentYear++;
+    } else if (currentMonth < 0) {
+        currentMonth = 11;
+        currentYear--;
+    }
+
     renderCalendar();
 }
+
+// Initial calendar rendering
 renderCalendar();
 
 // ===== SCROLL REVEAL =====
