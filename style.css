@@ -231,10 +231,11 @@ h3 { font-size: clamp(1.5rem, 3vw, 2rem); }
 
 /* Mobile Menu Button */
 .nav-toggle {
+    background-color:var(--navy);
     display: none;
     flex-direction: column;
     gap: 5px;
-    padding: 0.5rem;
+    
 }
 
 .nav-toggle span {
@@ -2156,7 +2157,7 @@ h1, h2, h3, h4, h5, h6, .section-title, .story-title {
     .story-start, .story-end { text-align: left; }
     .chapter { grid-template-columns: 68px 1fr; column-gap: 1.1rem; row-gap: 1.4rem; align-items: start; }
     .chapter-node { grid-column: 1; grid-row: 1 / span 2; align-self: start; }
-    .chapter-text, .chapter.flip .chapter-text { grid-column: 2; grid-row: 1; text-align: left; padding: 1.4rem 0 0; }
+    .chapter-text, .chapter.flip .chapter-text { font-size: .9rem; grid-column: 2; grid-row: 1; text-align: left; padding: 1.4rem 0 0; width: 70vw;}
     .chapter-media, .chapter.flip .chapter-media { grid-column: 2; grid-row: 2; justify-self: start; padding: 0 0 0 .4rem; }
     .chapter-ghost, .chapter.flip .chapter-ghost { left: auto; right: 0; top: -.4rem; }
     .polaroid { width: min(100%, 320px); }
