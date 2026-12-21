@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#acd4f3">
+    <title>Rzya & Angelo | Our Personal Website</title>
+    <meta name="description" content="Two hearts. One journey. Celebrating every moment of our love story.">
+
+
+    <!-- Fonts: Fraunces (headings), Nunito (body), Caveat (handwritten accents) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="./style.css">
+    <link rel="icon" type="image/png" href="./image/logo.jpg">
+</head>
+<body>
+
+    <!-- Music -->
+    <audio id="bg-music" loop autoplay muted preload="auto">
+        <source src="./music/Taylor Swift - You Are In Love (Taylor's Version) (Lyric Video).mp3" type="audio/mpeg">
+    </audio>
+    <div class="volume-btn" id="btn">🔇</div>
+    <div class="intro" id="intro">Click me for better experience 🎵</div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#hero" class="nav-logo">R & A</a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#countdown" class="nav-link">Together</a></li>
+                <li><a href="#dates" class="nav-link">Dates</a></li>
+                <li><a href="#story" class="nav-link">Story</a></li>
+                <li><a href="#soundtrack" class="nav-link">Soundtrack</a></li>
+                <li><a href="#letter" class="nav-link">Letter</a></li>
+                <li><a href="#bucketlist" class="nav-link">Bucket List</a></li>
+                <li><a href="#gallery" class="nav-link">Moments</a></li>
+            </ul>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+    <div class="menu-overlay" id="menuOverlay"></div>
+
+    <!-- Hero -->
+    <section class="hero" id="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <p class="hero-welcome">Welcome to Our Love Story</p>
+            <p class="hero-welcomeSmall">
+                A celebration of memories, laughter, adventures, and moments
+                that make our love story uniquely ours.
+            </p>
+
+            <!-- <h1 class="hero-names">Ryza & Angelo</h1> -->
+
+            <p class="hero-welcomeSmall">TWO HEARTS. ONE JOURNEY.</p>
+
+            <p class="hero-date">CELEBRATING EVERY MOMENT ❤️</p>
+        </div>
+        <a href="#countdown" class="hero-scroll" aria-label="Scroll down">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 5v14M5 12l7 7 7-7"/>
+            </svg>
+        </a>
+    </section>
+
+    <!-- Countdown -->
+    <section class="countdown section" id="countdown">
+        <div class="container">
+            <h2 class="section-title reveal">Our Time Together</h2>
+            <div class="divider reveal"></div>
+            <p class="section-subtitle reveal">Every day with you becomes another favorite memory.</p>
+
+            <div class="countdown-grid reveal">
+                <div class="countdown-card">
+                    <div class="countdown-number" id="days">00</div>
+                    <div class="countdown-label">Days</div>
+                </div>
+                <div class="countdown-card">
+                    <div class="countdown-number" id="hours">00</div>
+                    <div class="countdown-label">Hours</div>
+                </div>
+                <div class="countdown-card">
+                    <div class="countdown-number" id="minutes">00</div>
+                    <div class="countdown-label">Minutes</div>
+                </div>
+                <div class="countdown-card">
+                    <div class="countdown-number" id="seconds">00</div>
+                    <div class="countdown-label">Seconds</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calendar -->
+    <section class="section section-alt" id="calendar">
+        <div class="container">
+            <h2 class="section-title titlesblack reveal">The Day We Became Official ❤️</h2>
+            <div class="divider reveal"></div>
+            <p class="section-subtitle reveal">December 22, 2025, a date worth remembering</p>
+
+            <div class="calendar-wrapper reveal">
+                <div class="calendar-header">
+                    <button class="calendar-nav-btn" onclick="changeMonth(-1)" aria-label="Previous month">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M15 18l-6-6 6-6"/>
+                        </svg>
+                    </button>
+                    <span class="calendar-month" id="calendarMonth">December 2026</span>
+                    <button class="calendar-nav-btn" onclick="changeMonth(1)" aria-label="Next month">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 18l6-6-6-6"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="calendar-weekdays">
+                    <div class="calendar-weekday">Sun</div>
+                    <div class="calendar-weekday">Mon</div>
+                    <div class="calendar-weekday">Tue</div>
+                    <div class="calendar-weekday">Wed</div>
+                    <div class="calendar-weekday">Thu</div>
+                    <div class="calendar-weekday">Fri</div>
+                    <div class="calendar-weekday">Sat</div>
+                </div>
+                <div class="calendar-days" id="calendarDays"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- UNDER CONSTRUCTION SECTION -->
+    <section class="construction-section" id="under-construction">
+        <div class="construction-card">
+            <div class="construction-icon">
+                <span>🛠️</span>
+            </div>
+
+            <span class="construction-label">A LITTLE MORE LOVE IS COMING</span>
+
+            <h2>
+                Something beautiful<br>
+                is being <span>built.</span>
+            </h2>
+
+            <p>
+                We're still working on this little corner of our story.
+                Come back soon to see what's waiting for you. ❤️
+            </p>
+
+            <div class="construction-progress">
+                <div class="progress-info">
+                    <span>Making more memories...</span>
+                    <span>∞</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+            </div>
+
+            <div class="construction-footer">
+                <span>Made with love, for us.</span>
+                <span>♥</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Dates -->
+    <section class="section dates-section" id="dates">
+        <div class="container">
+            <h2 class="section-title reveal">Special Dates</h2>
+            <div class="divider reveal"></div>
+            <p class="section-subtitle reveal">The days that made us, us</p>
+
+            
+            <div class="dates-grid">
+                <div class="date-card featured reveal" data-month="11" data-day="8" data-year="2026">
+                    <div class="date-badge"><span class="date-month">Nov</span><span class="date-day">8</span></div>
+                    <p class="date-year">2026</p>
+                    <h3 class="date-title">First date sa may ilog</h3>
+                    <p class="date-desc">LT dito eh umulan ba namn buti naka big payong tas basa ibang gamit </p>
+                    <p class="date-countdown"></p>
+                </div>
+
+                <div class="date-card reveal" data-month="11" data-day="9" data-year="2026">
+                    <div class="date-badge"><span class="date-month">Nov</span><span class="date-day">9</span></div>
+                    <p class="date-year">2026</p>
+                        <h3 class="date-title">First Movie Date</h3>
+                        <p class="date-desc">Ito yung araw na naiwan ko wallet ko sa may upuan ng motor and gladly hnd nawala HAHAHAH grabe and kaba, We watch 2 valid IDs and after samgy with her friends</p>
+                        <p class="date-countdown"></p>
+                    </div>
+
+                    <div class="date-card reveal" data-month="11" data-day="14" data-year="2026">
+                        <div class="date-badge"><span class="date-month">Nov</span><span class="date-day">14</span></div>
+                        <p class="date-year">2026</p>
+                        <h3 class="date-title">Beach Time</h3>
+                        <p class="date-desc">A nostalgic beach day with you and your family. One of the most awesome and memorable moments I've had. It wasn't just about the beach, but the people I shared it with. A day worth remembering and wishing to experience again.</p>
+                        <p class="date-countdown"></p>
+                    </div>
+                    <div class="date-card reveal" data-month="11" data-day="16" data-year="2026">
+                        <div class="date-badge"><span class="date-month">Nov</span><span class="date-day">16</span></div>
+                        <p class="date-year">2026</p>
+                        <h3 class="date-title">City light</h3>
+                        <p class="date-desc">First time seeing the city lights together. A simple view made unforgettable because I got to share it with you.</p>
+                        <p class="date-countdown"></p>
+                    </div>
+            <div class="date-card reveal" data-month="11" data-day="18" data-year="2026">
+                        <div class="date-badge"><span class="date-month">Nov</span><span class="date-day">16</span></div>
+                        <p class="date-year">2026</p>
+                        <h3 class="date-title">Tierras Altas & Dongvalenz Cafe</h3>
+                        <p class="date-desc">First time seeing Mayon Volcano together kahit malayo.</p>
+                        <p class="date-countdown"></p>
+                    </div>
+
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Story -->
+    <section class="section ourstory" id="story">
+        <div class="container">
+            <h2 class="section-title reveal">Our Love Story</h2>
+            <div class="divider reveal"></div>
+            <p class="section-subtitle reveal">Seven chapters, one love</p>
+
+            <div class="story-path">
+                <div class="story-start reveal"><span>Once upon a message…</span></div>
+
+                <!-- Chapter 1 -->
+                <article class="chapter">
+                    <div class="chapter-media reveal-left">
+                        <figure class="polaroid">
+                            <div class="story-image storypic1"></div>
+                            <figcaption>The Day We Meet Online</figcaption>
+                        </figure>
+                    </div>
+                    <div class="chapter-node"><span>01</span></div>
+                    <div class="chapter-text reveal-right">
+                        <span class="chapter-ghost">2025</span>
+                        <p class="story-year">Chapter one</p>
+                        <h3 class="story-title">Where It All Began</h3>
+                        <p class="story-text">
+                            The Day Two Hearts First Connected Online,a first hello, and the start of something
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Chapter 2 -->
+                <article class="chapter flip">
+                    <div class="chapter-media reveal-right">
+                        <figure class="polaroid">
+                            <div class="story-image storypic2"></div>
+                            <figcaption>The Day she makes it offical</figcaption>
+                        </figure>
+                    </div>
+                    <div class="chapter-node"><span>02</span></div>
+                    <div class="chapter-text reveal-left">
+                        <span class="chapter-ghost">2025</span>
+                        <p class="story-year">Chapter two</p>
+                        <h3 class="story-title">December 22, 2025</h3>
+                        <p class="story-text">
+                            After All the Waiting and Courtship, She Finally Said Yes, Making My Heart the Happiest It Had Ever Been.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Chapter 3 -->
+                <article class="chapter">
+                    <div class="chapter-media reveal-left">
+                        <figure class="polaroid">
+                            <div class="story-image storypic3"></div>
+                            <figcaption>waiting on the corner</figcaption>
+                        </figure>
+                    </div>
+                    <div class="chapter-node"><span>03</span></div>
+                    <div class="chapter-text reveal-right">
+                        <span class="chapter-ghost">2026</span>
+                        <p class="story-year">Chapter three</p>
+                        <h3 class="story-title">The Day I Finally Saw You</h3>
+                        <p class="story-text">
+                            My heart raced as I watched your location on Life360 getting closer and closer. Then, the moment I saw you for the first time, I was completely starstruck. It felt unreal, like I was finally looking at the person I had been waiting so long to hold close.
+                        </p>
+                    </div>
+                </article>
+
+            
+
+             <!-- coppy ulit from chap 2 pag may bago -->
+
+
+                <div class="story-end reveal"><span>…and our story keeps going 💙</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Soundtrack -->
+    <section class="section soundtrack-section" id="soundtrack">
+        <div class="container">
+            <h2 class="section-title reveal">Our Soundtrack</h2>
+            <div class="divider reveal"></div>
+            <p class="section-subtitle reveal">The songs that sound like us</p>
+
+            <!-- EDIT: change the title / artist / note of each song. Copy a .track block to add more. -->
+            <div class="tracklist">
+                <div class="track reveal">
+                    <div class="vinyl"></div>
+                    <div class="track-info">
+                        <p class="track-no">Track 01</p>
+                        <h3 class="track-title">Daylight</h3>
+                        <p class="track-artist">Taylor Swift</p>
+                        <p class="track-note">A song that reminds me how you brought light, warmth, and happiness into my life.</p>
+                    </div>
+                </div>
+
+                <div class="track reveal">
+                    <div class="vinyl"></div>
+                    <div class="track-info">
+                        <p class="track-no">Track 02</p>
+                        <h3 class="track-title">Padaba Taka</h3>
+                        <p class="track-artist">dwta</p>
+                        <p class="track-note">A Bicolano song kahit hnd ko maintindihan (trying to understand) that reminds me how deeply I love you. A simple melody that carries a thousand feelings I can't always put into words. NAMUMUTAN TA KA</p>
+                    </div>
+                </div>
+
+                <div class="track reveal">
+                    <div class="vinyl"></div>
+                    <div class="track-info">
+                        <p class="track-no">Track 03</p>
+                        <h3 class="track-title">Paninindigan Kita</h3>
+                        <p class="track-artist">Ben&Ben</p>
+                        <p class="track-note">A promise to stand by you, choose you, and love you through whatever life brings our way.</p>
+                    </div>
+                </div>
+
+                <div class="track reveal">
+                    <div class="vinyl"></div>
+                    <div class="track-info">
+                        <p class="track-no">Track 04</p>
+                        <h3 class="track-title">Just the Way You Are</h3>
+                        <p class="track-artist">Bruno Mars</p>
+                        <p class="track-note">A reminder that you're beautiful just the way you are, and you never have to change a thing to be loved.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Our Spotify playlist -->
+            <div class="playlist-card reveal">
+                <div class="playlist-head">
+                    <span class="playlist-icon">🎧</span>
+                    <div>
+                        <h3 class="playlist-title">Our Playlist</h3>
+                        <p class="playlist-sub">An album made just for us. Press play 💙</p>
+                    </div>
+                </div>
+                <iframe class="playlist-embed"
+                    src="https://open.spotify.com/embed/playlist/24O5g0wgQggXFLQVTtIwF2?utm_source=generator"
+                    height="352" loading="lazy" title="Our Spotify playlist"
+                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+                <a class="playlist-link" href="https://open.spotify.com/playlist/24O5g0wgQggXFLQVTtIwF2" target="_blank" rel="noopener">Open in Spotify ↗</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- A Letter for Her -->
+    <section class="section section-alt letter-section" id="letter">
+        <div class="container">
+            <h2 class="section-title titlesblack reveal">A Letter for Her</h2>
+            <div class="divider reveal"></div>
+            <p class="section-subtitle reveal">Words from the heart, for the one who has it</p>
+
+            <div class="letter-wrap reveal" id="letterWrap">
+                <button class="envelope-btn" id="letterToggle" type="button" aria-expanded="false" aria-controls="letterPaper">
+                    <span class="envelope-icon">💌</span>
+                    <span id="letterToggleText">Open the letter</span>
+                </button>
+
+                <div class="letter-paper-wrap" id="letterPaper">
+                    <div class="letter-paper">
+                        <!-- EDIT: make this letter your own, these are draft words based on your story. -->
+                        <div class="letter-body">
+                            <p class="letter-greeting">My (r)yza (jo),</p>
+                            <p>Happy 1st aniversaty jo, itong website muna regalo ko sayo ha ahhy parabang nasa the hows of us HAHAHA. Salamat jo for coming into my life despite na malayo ako sayo, malayo tayo. </p>
+                            <p>I still remember that day when i saw your profile and diractly message you. Na para bang magkakilala talaga na biglang chat HAHAHAHA. Then yung way natin para makilala yung isa't isa through a dice game HAHAHA if mananalo ka aask moko if Truth or Dare syempre lagi kung sagot lagi truth para makilala mo ako at makilala kita pag ako nanalo. Yung tawag ko sayo yza before kasi nabubulol  sa R HAHAhA</p>
+                            <p>I made this website not just for our anniversary, but for us. A little place on the internet where we can keep our memories, our stories, our pictures, and all the little things that make our relationship special. Gusto ko na habang tumatagal, may babalikan tayong website na puno ng memories natin, from where we started to wherever life takes us.</p>
+                            <p>Sana marami pa tayong memories na maidagdag dito. This is our little world, Jo, and we're still writing its story.</p>
+                            <p class="letter-sign">Always yours,<br>gelo </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <br>
+            <!-- add here pag may bagong letter copy paste -->
+              <div class="story-end reveal"><span>…and our letters will keeps going 💙</span></div>
+        </div>
+    </section>
+
+    <!-- Our Bucket List -->
+    <section class="section bucket-section" id="bucketlist">
+        <div class="container">
+            <h2 class="section-title reveal">Our Bucket List</h2>
+            <div class="divider reveal"></div>
+            <p class="section-subtitle reveal">Adventures we're saving for the two of us</p>
+
+            <div class="bucket-progress reveal">
+                <p class="bucket-count" id="bucketCount">0 of 0 done</p>
+                <div class="bucket-bar"><div class="bucket-fill" id="bucketFill"></div></div>
+            </div>
+
+            <!--  add the word "done" to a class pag done na. -->
+            <div class="bucket-list">
+                <div class="bucket-item done reveal"><span class="bucket-check"></span><span class="bucket-text">Watch our first sunset together.</span></div>
+                 <div class="bucket-item done reveal"><span class="bucket-check"></span><span class="bucket-text">Sing karaoke together.</span></div>
+                <div class="bucket-item reveal done"><span class="bucket-check"></span><span class="bucket-text">Make a playlist of songs that remind us of each other.</span></div>
+                <div class="bucket-item reveal done"><span class="bucket-check"></span><span class="bucket-text">Deep Talks by the Beach/span></div>
+                 <div class="bucket-item reveal done"><span class="bucket-check"></span><span class="bucket-text">Watch the city lights together at night.></div>
+                <div class="bucket-item reveal"><span class="bucket-check"></span><span class="bucket-text">Have a candlelight dinner.</span></div>
+                <div class="bucket-item reveal"><span class="bucket-check"></span><span class="bucket-text">Have a couple's photoshoot.</span></div>
+                <div class="bucket-item reveal"><span class="bucket-check"></span><span class="bucket-text">Cook a full dinner together.</span></div>
+                <div class="bucket-item reveal"><span class="bucket-check"></span><span class="bucket-text">Slow dance even without music.</span></div>
+                <div class="bucket-item reveal"><span class="bucket-check"></span><span class="bucket-text">Stay overnight at a resort.</span></div>
+                <div class="bucket-item reveal"><span class="bucket-check"></span><span class="bucket-text">Build our dream home.</span></div>
+                <div class="bucket-item reveal"><span class="bucket-check"></span><span class="bucket-text">Have a vacation without worrying about work</span></div>
+            <div class="bucket-item reveal"><span class="bucket-check"></span><span class="bucket-text">Visit our dream destination.</span></div>
+            <div class="bucket-item reveal"><span class="bucket-check"></span><span class="bucket-text">Play arcade games together.</span></div>
+            <div class="bucket-item reveal"><span class="bucket-check"></span><span class="bucket-text">Adopt a cat.</span></div>
+            <div class="bucket-item reveal"><span class="bucket-check"></span><span class="bucket-text">Watch fireworks together every New Year.</span></div>
+            <div class="bucket-item reveal"><span class="bucket-check"></span><span class="bucket-text">Grow old together.</span></div>
+            <div class="bucket-item reveal"><span class="bucket-check"></span><span class="bucket-text">Watch a meteor shower.</span></div>
+            </div>
+            <div class="story-end reveal"><span>A Bucket List That Never Runs Out</span></div>
+        </div>
+        
+    </section>
+
+    <!-- Gallery -->
+    <section class="section section-alt" id="gallery">
+        <div class="container">
+            <h2 class="section-title titlesblack reveal">Our Favorite Moments</h2>
+            <br>
+            <div class="divider reveal"></div>
+            <br>
+            <!-- <p class="section-subtitle reveal">Angelo ❤️ Ryza</p> -->
+
+            <div class="gallery-grid">
+                <div class="gallery-item placeholder1 reveal" onclick="openLightbox1(this)">
+                    <div class="gallery-placeholder"></div>
+                </div>
+                <div class="gallery-item reveal placeholder2" onclick="openLightbox2(this)">
+                    <div class="gallery-placeholder"></div>
+                </div>
+                <div class="gallery-item reveal placeholder3" onclick="openLightbox3(this)">
+                    <div class="gallery-placeholder"></div>
+                </div>
+                <div class="gallery-item reveal placeholder4" onclick="openLightbox4(this)">
+                    <div class="gallery-placeholder"></div>
+                </div>
+                <div class="gallery-item reveal placeholder5" onclick="openLightbox5(this)">
+                    <div class="gallery-placeholder"></div>
+                </div>
+                <div class="gallery-item reveal placeholder6" onclick="openLightbox6(this)">
+                    <div class="gallery-placeholder"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightboxes -->
+    <div class="lightbox" id="lightbox1" onclick="closeLightbox1()">
+        <button class="lightbox-close" onclick="closeLightbox1()">×</button>
+        <div class="lightbox-content boxContentC1" id="lightboxContent1"></div>
+    </div>
+    <div class="lightbox" id="lightbox2" onclick="closeLightbox2()">
+        <button class="lightbox-close" onclick="closeLightbox2()">×</button>
+        <div class="lightbox-content boxContentC2" id="lightboxContent2"></div>
+    </div>
+    <div class="lightbox" id="lightbox3" onclick="closeLightbox3()">
+        <button class="lightbox-close" onclick="closeLightbox3()">×</button>
+        <div class="lightbox-content boxContentC3" id="lightboxContent3"></div>
+    </div>
+    <div class="lightbox" id="lightbox4" onclick="closeLightbox4()">
+        <button class="lightbox-close" onclick="closeLightbox4()">×</button>
+        <div class="lightbox-content boxContentC4" id="lightboxContent4"></div>
+    </div>
+    <div class="lightbox" id="lightbox5" onclick="closeLightbox5()">
+        <button class="lightbox-close" onclick="closeLightbox5()">×</button>
+        <div class="lightbox-content boxContentC5" id="lightboxContent5"></div>
+    </div>
+    <div class="lightbox" id="lightbox6" onclick="closeLightbox6()">
+        <button class="lightbox-close" onclick="closeLightbox6()">×</button>
+        <div class="lightbox-content boxContentC6" id="lightboxContent6"></div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-message">Here's to the memories we've made and all the ones still to come.</p>
+            <p class="footer-message">Every chapter is better because we're writing it together.</p>
+            <p class="love">With love,</p>
+            <!-- <p class="footer-names">Angelo & Ryza</p> -->
+            <p class="footer-date">Together, always. ❤️</p>
+        </div>
+    </footer>
+
+    <script src="./script.js" defer></script>
+</body>
+</html>
