@@ -199,9 +199,81 @@ function closeLightbox4() { closeLightbox(4); }
 function closeLightbox5() { closeLightbox(5); }
 function closeLightbox6() { closeLightbox(6); }
 
+// ===== FIRST DATE PHOTO ALBUM =====
+const dateAlbumPhotos = window.dateAlbumPhotos && typeof window.dateAlbumPhotos === 'object'
+    ? window.dateAlbumPhotos
+    : {};
+
+let dateAlbumOpener = null;
+
+function openDateAlbum(albumId, title) {
+    const album = document.getElementById('dateAlbum');
+    const grid = document.getElementById('dateAlbumGrid');
+    if (!album || !grid) return;
+
+    const photos = Array.isArray(dateAlbumPhotos[albumId]) ? dateAlbumPhotos[albumId] : [];
+    document.getElementById('dateAlbumTitle').textContent = title;
+    document.querySelector('.date-album-caption').textContent = `Photos and memories from ${title}.`;
+    grid.replaceChildren();
+
+    if (!photos.length) {
+        const emptyMessage = document.createElement('p');
+        emptyMessage.textContent = `No photos yet. Add photos to image/${albumId} and regenerate the album list.`;
+        grid.appendChild(emptyMessage);
+    } else {
+        photos.forEach((photo, index) => {
+            const figure = document.createElement('figure');
+            figure.className = 'date-album-photo';
+
+            let media;
+            if (photo.type === 'video') {
+                media = document.createElement('video');
+                media.controls = true;
+                media.preload = 'metadata';
+                media.playsInline = true;
+                media.setAttribute('aria-label', `Video memory ${index + 1}`);
+            } else {
+                media = document.createElement('img');
+                media.alt = `Memory ${index + 1}`;
+                media.loading = 'lazy';
+            }
+            media.src = photo.src;
+
+            const caption = document.createElement('figcaption');
+            caption.textContent = `Memory ${index + 1}`;
+
+            figure.append(media, caption);
+            grid.appendChild(figure);
+        });
+    }
+
+    dateAlbumOpener = document.activeElement;
+    album.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    album.querySelector('.date-album-close').focus();
+}
+
+document.querySelectorAll('.date-album-button').forEach(button => {
+    button.addEventListener('click', () => {
+        const title = button.closest('.date-card').querySelector('.date-title').textContent;
+        openDateAlbum(button.dataset.album, title);
+    });
+});
+
+function closeDateAlbum() {
+    const album = document.getElementById('dateAlbum');
+    if (!album) return;
+    album.classList.remove('active');
+    document.body.style.overflow = '';
+    if (dateAlbumOpener && typeof dateAlbumOpener.focus === 'function') {
+        dateAlbumOpener.focus();
+    }
+}
+
 document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
         for (let n = 1; n <= 6; n++) closeLightbox(n);
+        closeDateAlbum();
     }
 });
 
