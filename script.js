@@ -240,7 +240,7 @@ function openDateAlbum(albumId, title) {
             media.src = photo.src;
 
             const caption = document.createElement('figcaption');
-            caption.textContent = `Memory ${index + 1}`;
+            caption.textContent = `photo ${index + 1}`;
 
             figure.append(media, caption);
             grid.appendChild(figure);
