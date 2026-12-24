@@ -2290,6 +2290,60 @@ h1, h2, h3, h4, h5, h6, .section-title, .story-title {
     aspect-ratio: 4 / 3;
     object-fit: cover;
     border-radius: 10px;
+    cursor: zoom-in;
+}
+
+.date-album-viewer {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background: rgba(15, 25, 40, .94);
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+    transition: opacity var(--fast), visibility var(--fast);
+}
+
+.date-album-viewer.active {
+    opacity: 1;
+    pointer-events: auto;
+    visibility: visible;
+}
+
+.date-album-viewer-content {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+}
+
+.date-album-viewer-content img,
+.date-album-viewer-content video {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+.date-album-viewer-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 44px;
+    height: 44px;
+    color: var(--navy);
+    background: var(--white);
+    border: 2px solid var(--sky-200);
+    border-radius: 50%;
+    font-size: 1.7rem;
+    line-height: 1;
+    cursor: pointer;
 }
 
 .date-album-photo figcaption {

@@ -205,6 +205,7 @@ const dateAlbumPhotos = window.dateAlbumPhotos && typeof window.dateAlbumPhotos 
     : {};
 
 let dateAlbumOpener = null;
+let dateAlbumMediaOpener = null;
 
 function openDateAlbum(albumId, title) {
     const album = document.getElementById('dateAlbum');
@@ -228,7 +229,6 @@ function openDateAlbum(albumId, title) {
             let media;
             if (photo.type === 'video') {
                 media = document.createElement('video');
-                media.controls = true;
                 media.preload = 'metadata';
                 media.playsInline = true;
                 media.setAttribute('aria-label', `Video memory ${index + 1}`);
@@ -238,6 +238,16 @@ function openDateAlbum(albumId, title) {
                 media.loading = 'lazy';
             }
             media.src = photo.src;
+            media.tabIndex = 0;
+            media.setAttribute('role', 'button');
+            media.setAttribute('aria-label', `View ${photo.type === 'video' ? 'video' : 'photo'} memory ${index + 1} enlarged`);
+            media.addEventListener('click', () => openDateAlbumMedia(photo, media));
+            media.addEventListener('keydown', event => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    openDateAlbumMedia(photo, media);
+                }
+            });
 
             const caption = document.createElement('figcaption');
             caption.textContent = `photo ${index + 1}`;
@@ -253,6 +263,51 @@ function openDateAlbum(albumId, title) {
     album.querySelector('.date-album-close').focus();
 }
 
+function openDateAlbumMedia(photo, opener) {
+    const viewer = document.getElementById('dateAlbumViewer');
+    const content = document.getElementById('dateAlbumViewerContent');
+    if (!viewer || !content) return;
+
+    content.replaceChildren();
+    const media = document.createElement(photo.type === 'video' ? 'video' : 'img');
+    media.src = photo.src;
+    if (photo.type === 'video') {
+        media.controls = true;
+        media.preload = 'metadata';
+        media.playsInline = true;
+        media.setAttribute('aria-label', 'Expanded video memory');
+    } else {
+        media.alt = opener.alt;
+    }
+    content.appendChild(media);
+    dateAlbumMediaOpener = opener;
+    viewer.classList.add('active');
+    viewer.setAttribute('aria-hidden', 'false');
+    viewer.querySelector('.date-album-viewer-close').focus();
+}
+
+function closeDateAlbumMedia() {
+    const viewer = document.getElementById('dateAlbumViewer');
+    const content = document.getElementById('dateAlbumViewerContent');
+    if (!viewer || !viewer.classList.contains('active')) return false;
+
+    viewer.classList.remove('active');
+    viewer.setAttribute('aria-hidden', 'true');
+    content.replaceChildren();
+    if (dateAlbumMediaOpener && typeof dateAlbumMediaOpener.focus === 'function') {
+        dateAlbumMediaOpener.focus();
+    }
+    dateAlbumMediaOpener = null;
+    return true;
+}
+
+document.getElementById('dateAlbumViewer').addEventListener('click', event => {
+    event.stopPropagation();
+    if (event.target === event.currentTarget || event.target.closest('.date-album-viewer-close')) {
+        closeDateAlbumMedia();
+    }
+});
+
 document.querySelectorAll('.date-album-button').forEach(button => {
     button.addEventListener('click', () => {
         const title = button.closest('.date-card').querySelector('.date-title').textContent;
@@ -263,6 +318,7 @@ document.querySelectorAll('.date-album-button').forEach(button => {
 function closeDateAlbum() {
     const album = document.getElementById('dateAlbum');
     if (!album) return;
+    closeDateAlbumMedia();
     album.classList.remove('active');
     document.body.style.overflow = '';
     if (dateAlbumOpener && typeof dateAlbumOpener.focus === 'function') {
@@ -273,7 +329,7 @@ function closeDateAlbum() {
 document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
         for (let n = 1; n <= 6; n++) closeLightbox(n);
-        closeDateAlbum();
+        if (!closeDateAlbumMedia()) closeDateAlbum();
     }
 });
 
