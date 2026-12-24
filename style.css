@@ -2372,6 +2372,8 @@ h1, h2, h3, h4, h5, h6, .section-title, .story-title {
 }
 
 .date-card {
+    display: flex;
+    flex-direction: column;
     padding: 1.8rem 1.4rem;
     text-align: center;
     background: var(--white);
@@ -2404,6 +2406,11 @@ h1, h2, h3, h4, h5, h6, .section-title, .story-title {
 .date-year { margin: 0; color: var(--sky-400); font-family: var(--font-script); font-size: 1.7rem; font-weight: 700; line-height: 1.2; }
 .date-title { margin: .2rem 0 .5rem; color: var(--navy); font-size: 1.3rem; }
 .date-desc { margin: 0 0 1rem; color: var(--slate); font-size: .95rem; }
+
+.date-album-action {
+    margin-top: auto;
+    padding-top: 1rem;
+}
 
 .date-countdown {
     display: inline-block;
